@@ -17,7 +17,7 @@ if ! $DUB tree --compiler=$DC --invert=dep-b > "$temp_file"; then
 fi
 
 # Normalize line endings and path separators so that the checks work on Windows, too.
-sed -i 's/\r//; s|\\|/|g' $temp_file
+sed 's/\r//; s/\\/|/g' "$temp_file" > "$temp_file.tmp" && mv "$temp_file.tmp" "$temp_file"
 
 # Create the expected output to compare against.
 echo "dep-b 1.0.0 $CURR_DIR/tree-project/dep-b/" > "$CURR_DIR"/expected-tree-invert-output
